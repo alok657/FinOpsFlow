@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FinOpsFlow project data
+data/
+
+# Generated Python cache
+__pycache__/
