@@ -109,3 +109,37 @@ Cost validation confirmed that the totals across all three aggregation methods m
 The benchmark also recorded query execution times and verified the quality of the cost data.
 
 These results demonstrate successful analytical processing on the current datasets. Further benchmarking with larger datasets is required to evaluate scalability and performance under higher data volumes.
+
+## 10. Repeated Query Benchmark
+
+To obtain more consistent performance measurements, all eight analytical queries were executed five times each.
+
+One warm-up execution was performed before measurement and excluded from the reported results.
+
+### Benchmark Results
+
+| Query | Average (sec) | Median (sec) | Minimum (sec) | Maximum (sec) |
+|---|---:|---:|---:|---:|
+| AWS Record Count | 0.0021 | 0.0019 | 0.0017 | 0.0025 |
+| Azure Record Count | 0.0020 | 0.0019 | 0.0018 | 0.0022 |
+| AWS Service Aggregation | 0.0102 | 0.0103 | 0.0096 | 0.0106 |
+| Azure Service Aggregation | 0.0110 | 0.0112 | 0.0101 | 0.0117 |
+| AWS Daily Aggregation | 0.0280 | 0.0280 | 0.0264 | 0.0297 |
+| Azure Daily Aggregation | 0.0133 | 0.0134 | 0.0127 | 0.0137 |
+| AWS Account Aggregation | 0.0086 | 0.0089 | 0.0077 | 0.0096 |
+| Azure Account Aggregation | 0.0086 | 0.0085 | 0.0084 | 0.0088 |
+
+### Benchmark Methodology
+
+- Each query was executed five times for measurement.
+- One warm-up execution was excluded from the measurements.
+- Average, median, minimum, and maximum execution times were calculated.
+- Results were exported to `reports/repeated_benchmark_results.csv`.
+
+### Conclusion
+
+Repeated benchmarking provided multiple execution-time measurements for all eight analytical queries.
+
+The results show consistent execution times across the five measured runs under the current system and warm-cache conditions.
+
+Further testing with larger datasets and cold-cache conditions is required to evaluate scalability and performance under different workloads.

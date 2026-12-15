@@ -1,0 +1,9 @@
+Query,Average (sec),Median (sec),Minimum (sec),Maximum (sec)
+AWS Record Count,0.0021,0.0019,0.0017,0.0025
+Azure Record Count,0.002,0.0019,0.0018,0.0022
+AWS Service Aggregation,0.0102,0.0103,0.0096,0.0106
+Azure Service Aggregation,0.011,0.0112,0.0101,0.0117
+AWS Daily Aggregation,0.028,0.028,0.0264,0.0297
+Azure Daily Aggregation,0.0133,0.0134,0.0127,0.0137
+AWS Account Aggregation,0.0086,0.0089,0.0077,0.0096
+Azure Account Aggregation,0.0086,0.0085,0.0084,0.0088
