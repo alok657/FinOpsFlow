@@ -552,3 +552,52 @@ Source net cost and BilledCostCandidate both total 905,708.96975 USD.
 5. Fee and Discount classification is provisional.
 
 This output is an intermediate normalized dataset and is not claimed to be fully FOCUS-compliant.
+
+
+## Azure Normalization – Week 2 Day 3
+
+### Normalization Summary
+
+- Source dataset: Azure billing synthetic dataset
+- Input records: 100,000
+- Normalized output: data/processed/azure_focus.parquet
+- Output records: 100,000
+
+### Field Mapping
+
+- BillingPeriodStartDate -> BillingPeriodStart
+- BillingPeriodEndDate -> BillingPeriodEnd
+- Date -> ChargePeriodStart and ChargePeriodEnd
+- BillingAccountId -> BillingAccountId
+- SubscriptionId -> SubAccountId
+- ServiceName -> ServiceName
+- ResourceId -> ResourceId
+- Quantity -> ConsumedQuantity
+- UnitOfMeasure -> ConsumedUnit
+- CostInBillingCurrency -> BilledCostCandidate
+- ResourceLocation -> RegionName
+- MeterCategory -> ServiceCategoryCandidate
+
+### Charge Category Distribution
+
+- Usage: 91,032
+- Credit: 3,501
+- Purchase: 3,472
+- Adjustment: 1,995
+
+### Validation Results
+
+- Source records: 100,000
+- Output records: 100,000
+- Missing BillingAccountId: 0
+- Missing SubAccountId: 0
+- Missing ChargeCategory: 0
+- Missing ServiceCategory: 0
+- Billed cost reconciliation: PASS
+
+### Known Limitations
+
+- EffectiveCostCandidate is calculated using Quantity multiplied by EffectivePrice and is not validated against FOCUS EffectiveCost semantics.
+- 8,233 source records did not match the Quantity × EffectivePrice formula within the tested tolerance.
+- Charge category mapping is provisional and requires semantic verification.
+- Successful validation does not establish full FOCUS compliance.
