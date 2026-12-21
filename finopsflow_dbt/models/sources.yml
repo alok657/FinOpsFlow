@@ -1,0 +1,12 @@
+
+version: 2
+
+sources:
+  - name: finopsflow
+    description: Unified AWS and Azure cloud billing data
+    schema: main
+    tables:
+      - name: unified_cloud_billing
+        description: Combined billing records from AWS and Azure
+        meta:
+          external_location: "../../data/processed/unified_cloud_billing.parquet"

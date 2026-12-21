@@ -227,3 +227,9 @@ data/
 
 # Generated Python cache
 __pycache__/
+
+# dbt generated files
+*.duckdb
+finopsflow_dbt/logs/
+finopsflow_dbt/target/
+finopsflow_dbt/dbt_packages/

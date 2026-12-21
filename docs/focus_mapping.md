@@ -601,3 +601,46 @@ This output is an intermediate normalized dataset and is not claimed to be fully
 - 8,233 source records did not match the Quantity × EffectivePrice formula within the tested tolerance.
 - Charge category mapping is provisional and requires semantic verification.
 - Successful validation does not establish full FOCUS compliance.
+
+
+## Unified Cloud Billing Schema – Week 2 Day 4
+
+### Objective
+Combine normalized AWS and Azure billing datasets into one common structure.
+
+### Input Files
+- data/processed/aws_focus.parquet
+- data/processed/azure_focus.parquet
+
+### Output File
+- data/processed/unified_cloud_billing.parquet
+
+### Unified Dataset Summary
+- AWS records: 100,000
+- Azure records: 100,000
+- Total records: 200,000
+- AWS billed cost: 905,708.969750 USD
+- Azure billed cost: 956,056.258117 USD
+- Combined billed cost: 1,861,765.227867 USD
+
+### Schema Integration
+- Added CloudProvider column.
+- Standardized common column names and data types.
+- Preserved provider-specific source fields.
+- Used UNION ALL to combine both datasets.
+
+### Validation Results
+- Total record count: PASS
+- AWS record count: PASS
+- Azure record count: PASS
+- Provider identification: PASS
+- Billing period: PASS
+- Billing currency: PASS
+- Billed cost: PASS
+- Service category: PASS
+
+### Known Limitations
+- This is a unified intermediate billing dataset.
+- Full FOCUS compliance has not yet been established.
+- EffectiveCostCandidate and charge category semantics require further validation.
+
