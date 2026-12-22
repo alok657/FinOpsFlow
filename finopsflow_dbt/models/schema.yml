@@ -1,0 +1,55 @@
+
+version: 2
+
+models:
+  - name: stg_cloud_billing
+    description: Staging model for unified AWS and Azure billing records.
+    columns:
+      - name: CloudProvider
+        description: Cloud provider name.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AWS', 'Azure']
+
+      - name: BillingCurrency
+        data_tests:
+          - not_null
+
+      - name: BilledCostCandidate
+        data_tests:
+          - not_null
+
+      - name: ChargePeriodStart
+        data_tests:
+          - not_null
+
+  - name: daily_cloud_cost
+    description: Daily cloud cost aggregation.
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - not_null
+
+      - name: CloudProvider
+        data_tests:
+          - not_null
+
+  - name: account_cloud_cost
+    description: Account-wise cloud cost aggregation.
+    columns:
+      - name: CloudProvider
+        data_tests:
+          - not_null
+
+  - name: service_category_cloud_cost
+    description: Service category-wise cloud cost aggregation.
+    columns:
+      - name: CloudProvider
+        data_tests:
+          - not_null
+
+      - name: ServiceCategoryCandidate
+        data_tests:
+          - not_null
