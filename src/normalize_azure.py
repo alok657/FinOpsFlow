@@ -69,7 +69,11 @@ def main():
                 CAST(NULL AS VARCHAR)
                     AS ChargeClassCandidate,
 
-                MeterCategory AS ServiceCategoryCandidate,
+                CASE
+                    WHEN MeterCategory IN ('Containers', 'Serverless')
+                        THEN 'Compute'
+                    ELSE MeterCategory 
+                END AS ServiceCategoryCandidate,
 
                 ChargeType AS SourceChargeType,
 
