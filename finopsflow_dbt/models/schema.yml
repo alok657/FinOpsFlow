@@ -53,3 +53,51 @@ models:
       - name: ServiceCategoryCandidate
         data_tests:
           - not_null
+
+  - name: stg_business_unit_billing
+    description: Business unit level billing data.
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - not_null
+      - name: BusinessUnit
+        data_tests:
+          - not_null
+      - name: BilledCost
+        data_tests:
+          - not_null
+
+  - name: stg_daily_active_users
+    description: Daily active users and API usage data.
+    columns:
+      - name: ActivityDate
+        data_tests:
+          - not_null
+      - name: BusinessUnit
+        data_tests:
+          - not_null
+      - name: ActiveUsers
+        data_tests:
+          - not_null
+
+  - name: business_unit_unit_economics
+    description: Business unit level cloud unit economics.
+    columns:
+      - name: ChargeDate
+        data_tests:
+          - not_null
+      - name: BusinessUnit
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Analytics', 'CustomerSuccess', 'Engineering', 'Product']
+      - name: TotalCloudCost
+        data_tests:
+          - not_null
+      - name: CostPerActiveUser
+        data_tests:
+          - not_null
+      - name: CostPerApiCall
+        data_tests:
+          - not_null
