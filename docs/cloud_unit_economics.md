@@ -117,3 +117,36 @@ Tests cover non-null fields and accepted Business Unit values.
 - Shared costs are allocated using daily Active User proportions.
 - Premium and Standard costs are estimated through proportional DAU allocation.
 - Cost per Active User and Cost per API Call are calculated from aggregated totals, not by averaging daily ratios.
+
+## 11. Superset Dashboard
+
+A Business Unit Unit Economics dashboard was created in Apache Superset using the `business_unit_unit_economics` dataset.
+
+The dashboard contains the following visualizations:
+
+1. Business Unit-wise Total Cloud Cost
+   - Bar chart showing total cloud cost for each Business Unit.
+
+2. Cost per Active User by Business Unit
+   - Bar chart comparing the cost per active user across Business Units.
+
+3. Cost per API Call by Business Unit
+   - Table showing the cost per API call for each Business Unit.
+
+Dashboard Name: `FinOpsFlow - Unit Economics Dashboard`
+
+## 12. ClickHouse Data Validation
+
+The unit economics data was validated in ClickHouse.
+
+Validation results:
+
+- Total records: 720
+- Total Cloud Cost: USD 1,861,765.23
+- Business Units: Analytics, CustomerSuccess, Engineering and Product.
+- Each Business Unit contains 180 records.
+
+Business Unit-wise cloud cost was compared between DuckDB and ClickHouse. The results matched.
+
+This validation confirms that the unit economics records and aggregated cloud cost values are consistent across both databases.
+
