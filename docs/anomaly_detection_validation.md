@@ -95,3 +95,21 @@ The output contains:
 The Isolation Forest implementation successfully processed the available AWS and Azure daily spending records and identified unusual spending patterns.
 
 The model output and provider-wise results were validated successfully. The generated anomaly dataset can be used as an input for subsequent alerting and cloud cost monitoring workflows.
+
+## Webhook Alert Delivery Verification
+
+The webhook alert delivery pipeline was tested successfully using a local Flask receiver.
+
+- Total anomaly alerts sent: 18
+- AWS alerts: 9
+- Azure alerts: 9
+- Successful HTTP responses: 18
+- Failed alerts: 0
+- Receiver endpoint: http://127.0.0.1:5000/webhook
+- Alert logs saved in: logs/anomaly_alerts.log
+
+Each alert included the cloud provider, usage date, daily cloud cost, resource count, and anomaly score.
+
+The receiver successfully accepted and logged all 18 alerts.
+
+Note: The local Flask development server was used for testing. Production deployment requires a production WSGI server.
